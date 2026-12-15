@@ -1,0 +1,388 @@
+Task 1.
+public class Task1 {
+    public static double toFahrenheit(double c) {
+        return c * 9.0 / 5.0 + 32.0;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.printf("%5s | %8s%n", "C", "F");
+
+        for (int c = -20; c <= 40; c += 5) {
+
+            double f = toFahrenheit(c);
+            System.out.printf("%5d | %8.1f%n", c, f);
+        }
+    }
+}
+
+
+
+Task 2.
+import java.util.Scanner;
+
+public class Task2 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Password: ");
+        String password = scanner.nextLine();
+
+        int score = 0;
+        boolean hasLength = password.length() >= 8;
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        boolean hasDigit = false;
+        boolean hasSymbol = false;
+
+        for (int i = 0; i < password.length(); i++) {
+            char ch = password.charAt(i);
+            if (Character.isUpperCase(ch)) hasUpper = true;
+            else if (Character.isLowerCase(ch)) hasLower = true;
+            else if (Character.isDigit(ch)) hasDigit = true;
+            else if (!Character.isLetterOrDigit(ch)) hasSymbol = true;
+        }
+
+        if (hasLength) score++;
+        if (hasUpper) score++;
+        if (hasLower) score++;
+        if (hasDigit) score++;
+        if (hasSymbol) score++;
+
+        String strength = "Weak";
+        if (score == 5) strength = "Strong";
+        else if (score >= 3) strength = "Medium";
+
+        System.out.println("Score: " + score + "/5 -> " + strength);
+
+        if (score < 5) {
+            StringBuilder missing = new StringBuilder("Missing: ");
+            boolean first = true;
+            if (!hasLength) { missing.append("at least 8 characters"); first = false; }
+            if (!hasUpper) { if (!first) missing.append(", "); missing.append("uppercase letter"); first = false; }
+            if (!hasLower) { if (!first) missing.append(", "); missing.append("lowercase letter"); first = false; }
+            if (!hasDigit) { if (!first) missing.append(", "); missing.append("digit"); first = false; }
+            if (!hasSymbol) { if (!first) missing.append(", "); missing.append("symbol"); }
+            System.out.println(missing.toString());
+        }
+        scanner.close();
+    }
+}
+
+
+Task 3.
+import java.util.Random;
+import java.util.Scanner;
+
+public class Task3 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+
+        int number = random.nextInt(50) + 1;
+        int lives = 6;
+        boolean isWon = false;
+
+        while (lives > 0 && !isWon) {
+            System.out.print("Guess (1-50): ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input!");
+                scanner.next();
+                continue;
+            }
+
+            int guess = scanner.nextInt();
+            if (guess < 1 || guess > 50) {
+                System.out.println("Out of range!");
+                continue;
+            }
+
+            if (guess == number) {
+                isWon = true;
+            } else if (guess < number) {
+                lives--;
+                System.out.println("Higher. " + lives + " tries left.");
+            } else {
+                lives--;
+                System.out.println("Lower. " + lives + " tries left.");
+            }
+        }
+
+        if (isWon) {
+            int usedTries = 6 - lives;
+            System.out.println("You won in " + usedTries + " tries!");
+        } else {
+            System.out.println("You lost. The number was " + number + ".");
+        }
+
+        scanner.close();
+    }
+}
+
+
+Task 4.
+public class Task4 {
+
+    public static void main(String[] args) {
+        String[] items = {"Notebook", "Backpack", "Pen", "Eraser", "Pencil"};
+        double[] prices = {3.50, 45.00, 1.25, 0.75, 0.50};
+        int[] quantities = {4, 1, 10, 5, 8};
+
+        System.out.printf("%-15s | %5s | %5s | %8s%n", "Item", "Price", "Qty", "Total");
+        double subtotal = 0;
+
+        for (int i = 0; i < items.length; i++) {
+            double total = prices[i] * quantities[i];
+            subtotal += total;
+            System.out.printf("%-15s | %5.2f | %5d | %8.2f%n", items[i], prices[i], quantities[i], total);
+        }
+
+
+
+        System.out.printf("Subtotal: %8.2f%n", subtotal);
+
+        double discount = 0;
+        if (subtotal > 100) {
+            discount = subtotal * 0.10;
+            System.out.printf("Discount (10%): -%8.2f%n", discount);
+
+        }
+
+        double finalTotal = subtotal - discount;
+        System.out.printf("Total: %8.2f%n", finalTotal);
+    }
+}
+
+
+Task 5.
+import java.util.Scanner;
+
+public class Task5 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Text: ");
+        String text = scanner.nextLine();
+
+        String[] words = text.trim().split("\\s+");
+        int wordCount = text.trim().isEmpty() ? 0 : words.length;
+        int vowels = 0, consonants = 0, digits = 0, spaces = 0;
+        String longestWord = "";
+
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+
+            if (c == ' ') {
+                spaces++;
+            } else if (Character.isDigit(c)) {
+                digits++;
+            } else if (Character.isLetter(c)) {
+                char lower = Character.toLowerCase(c);
+                if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+        }
+
+        for (String w : words) {
+            if (w.length() > longestWord.length()) {
+                longestWord = w;
+            }
+        }
+
+        System.out.println("Words: " + wordCount);
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+        System.out.println("Digits: " + digits);
+        System.out.println("Spaces: " + spaces);
+        System.out.println("Longest word: " + longestWord);
+
+        scanner.close();
+    }
+}
+
+
+
+Task 6.
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Task6 {
+    public static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static int[] primeFactors(int n) {
+        int[] factors = new int[32];
+        int count = 0;
+        int divisor = 2;
+        while (n > 1) {
+            while (n % divisor == 0) {
+                factors[count++] = divisor;
+                n /= divisor;
+            }
+            divisor++;
+        }
+        return Arrays.copyOf(factors, count);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Number: ");
+        int n = scanner.nextInt();
+
+        if (n < 2) {
+            System.out.println("Please enter a number greater than or equal to 2.");
+            scanner.close();
+            return;
+        }
+
+        int[] factors = primeFactors(n);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < factors.length; i++) {
+            sb.append(factors[i]);
+            if (i < factors.length - 1) {
+                sb.append(" x ");
+            }
+        }
+        System.out.println(sb.toString());
+        scanner.close();
+    }
+}
+
+
+
+Task 7.
+public class Task7 {
+    public static double studentAverage(int[][] scores, int studentIndex) {
+        int sum = 0;
+        for (int j = 0; j < scores[studentIndex].length; j++) {
+            sum += scores[studentIndex][j];
+        }
+        return (double) sum / scores[studentIndex].length;
+    }
+
+    public static double subjectAverage(int[][] scores, int subjectIndex) {
+        int sum = 0;
+        for (int i = 0; i < scores.length; i++) {
+            sum += scores[i][subjectIndex];
+        }
+        return (double) sum / scores.length;
+    }
+
+    public static void main(String[] args) {
+        int[][] scores = {
+            {84, 85, 84},
+            {70, 72, 73},
+            {90, 92, 88},
+            {60, 65, 70}
+        };
+
+        System.out.print("Student averages: ");
+        double bestAvg = -1;
+        int bestStudent = 0;
+        for (int i = 0; i < scores.length; i++) {
+            double avg = studentAverage(scores, i);
+            System.out.printf("%.1f ", avg);
+            if (avg > bestAvg) {
+                bestAvg = avg;
+                bestStudent = i;
+            }
+        }
+        System.out.println();
+
+        System.out.print("Subject averages: ");
+        double lowestSubjAvg = 999.0;
+        int hardestSubject = 0;
+        for (int j = 0; j < scores[0].length; j++) {
+            double avg = subjectAverage(scores, j);
+            System.out.printf("%.1f ", avg);
+            if (avg < lowestSubjAvg) {
+                lowestSubjAvg = avg;
+                hardestSubject = j;
+            }
+        }
+        System.out.println();
+
+        System.out.println("Best student: " + bestStudent);
+        System.out.println("Hardest subject: " + hardestSubject);
+    }
+}
+
+
+
+Task 8.
+import java.util.Random;
+import java.util.Scanner;
+
+public class Task8 {
+    public static int judge(char player, char computer) {
+        return switch (player) {
+            case 'r' -> switch (computer) {
+                case 'r' -> 0;
+                case 'p' -> -1;
+                case 's' -> 1;
+                default -> 0;
+            };
+            case 'p' -> switch (computer) {
+                case 'r' -> 1;
+                case 'p' -> 0;
+                case 's' -> -1;
+                default -> 0;
+            };
+            case 's' -> switch (computer) {
+                case 'r' -> -1;
+                case 'p' -> 1;
+                case 's' -> 0;
+                default -> 0;
+            };
+            default -> 0;
+        };
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+        char[] choices = {'r', 'p', 's'};
+        int playerScore = 0;
+        int computerScore = 0;
+
+        while (playerScore < 3 && computerScore < 3) {
+            System.out.print("Your move (r/p/s): ");
+            String input = scanner.next().toLowerCase();
+            if (input.isEmpty()) continue;
+            char playerMove = input.charAt(0);
+
+            if (playerMove != 'r' && playerMove != 'p' && playerMove != 's') {
+                System.out.println("Invalid choice. Try again.");
+                continue;
+            }
+
+            char computerMove = choices[random.nextInt(3)];
+            System.out.println("Computer chose " + computerMove + ".");
+
+            int result = judge(playerMove, computerMove);
+            if (result == 1) {
+                playerScore++;
+                System.out.println("You win the round. Score " + playerScore + "-" + computerScore);
+            } else if (result == -1) {
+                computerScore++;
+                System.out.println("Computer wins the round. Score " + playerScore + "-" + computerScore);
+            } else {
+                System.out.println("Draw round. Score " + playerScore + "-" + computerScore);
+            }
+        }
+
+        if (playerScore == 3) {
+            System.out.println("Congratulations! You won the game.");
+        } else {
+            System.out.println("Computer won the game.");
+        }
+        scanner.close();
+    }
+}
