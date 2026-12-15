@@ -1,0 +1,171 @@
+Task 1
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Task1 {
+    public static void main(String[] args) {
+        ArrayList<String> students = new ArrayList<>();
+        students.add("Ali");
+        students.add("Aysel");
+        students.add("Leyla");
+        students.add("Orxan");
+        students.add("Nigar");
+        Scanner scanner = new Scanner(System.in);
+        try {
+            System.out.print("Enter index: ");
+            int index = scanner.nextInt();
+            System.out.println("Result: " + students.get(index));
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("No such index. Enter a number between 0 and 4.");
+        } catch (InputMismatchException e) {
+            System.out.println("Please enter a valid number.");
+        }
+        scanner.close();
+    }
+}
+
+Task 2
+import java.util.ArrayList;
+
+public class Task2 {
+    public static void main(String[] args) {
+        String[] data = {"12", "7", "abc", "20", "3.5", "9"};
+        ArrayList<Integer> numbers = new ArrayList<>();
+        int sum = 0;
+        for (String item : data) {
+            try {
+                int val = Integer.parseInt(item);
+                numbers.add(val);
+                sum += val;
+            } catch (NumberFormatException e) {
+                System.out.println("Skipped: " + item);
+            }
+        }
+        double average = numbers.isEmpty() ? 0 : (double) sum / numbers.size();
+        System.out.println("List: " + numbers);
+        System.out.println("Sum: " + sum);
+        System.out.println("Average: " + average);
+    }
+}
+
+Task 3
+import java.util.HashMap;
+
+public class Task3 {
+    public static void main(String[] args) {
+        HashMap<String, String> phoneBook = new HashMap<>();
+        phoneBook.put("Aysel", "050-123-45-67");
+        phoneBook.put("Elvin", "055-987-65-43");
+        phoneBook.put("Leyla", "070-555-44-33");
+        phoneBook.put("Rauf", "099-111-22-33");
+        try {
+            System.out.println("Aysel: " + findPhone(phoneBook, "Aysel"));
+            findPhone(phoneBook, "Murad");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    public static String findPhone(HashMap<String, String> book, String name) {
+        if (!book.containsKey(name)) {
+            throw new IllegalArgumentException("Contact not found: " + name);
+        }
+        return book.get(name);
+    }
+}
+
+Task 4
+import java.util.HashMap;
+
+public class Task4 {
+    public static void main(String[] args) {
+        try {
+            wordCounter("java is fun and java is powerful");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+    public static void wordCounter(String sentence) {
+        if (sentence == null || sentence.isEmpty()) {
+            throw new IllegalArgumentException("String cannot be null or empty");
+        }
+        String[] words = sentence.split(" ");
+        HashMap<String, Integer> counts = new HashMap<>();
+        for (String w : words) {
+            counts.put(w, counts.getOrDefault(w, 0) + 1);
+        }
+        for (String w : counts.keySet()) {
+            System.out.println(w + " -> " + counts.get(w));
+        }
+    }
+}
+
+Task 5
+import java.util.HashMap;
+
+public class Task5 {
+    public static void main(String[] args) {
+        HashMap<String, Integer> warehouse = new HashMap<>();
+        warehouse.put("apple", 50);
+        warehouse.put("pear", 0);
+        warehouse.put("banana", 30);
+        for (String product : warehouse.keySet()) {
+            try {
+                int qty = warehouse.get(product);
+                int res = 100 / qty;
+                System.out.println(product + ": " + res);
+            } catch (ArithmeticException e) {
+                System.out.println(product + ": quantity is zero, cannot calculate");
+            } finally {
+                System.out.println(product + " checked");
+            }
+        }
+    }
+}
+
+Task 6
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class Task6 {
+    static class InsufficientBalanceException extends Exception {
+        public InsufficientBalanceException(String message) {
+            super(message);
+        }
+    }
+    public static void main(String[] args) {
+        HashMap<String, Double> accounts = new HashMap<>();
+        accounts.put("AZ001", 200.0);
+        accounts.put("AZ002", 100.0);
+        ArrayList<String> history = new ArrayList<>();
+        try {
+            withdraw(accounts, history, "AZ001", 50.0);
+        } catch (Exception e) {}
+        try {
+            withdraw(accounts, history, "AZ002", 500.0);
+        } catch (Exception e) {}
+        try {
+            withdraw(accounts, history, "AZ999", 10.0);
+        } catch (Exception e) {}
+        System.out.println("History");
+        for (String h : history) {
+            System.out.println(h);
+        }
+    }
+    public static void withdraw(HashMap<String, Double> accs, ArrayList<String> hist, String acc, double amount) throws InsufficientBalanceException {
+        if (!accs.containsKey(acc)) {
+            hist.add("[FAIL] " + acc + " -" + amount);
+            System.out.println("ERROR: Account " + acc + " not found");
+            throw new IllegalArgumentException("Account not found");
+        }
+        double balance = accs.get(acc);
+        if (balance < amount) {
+            hist.add("[FAIL] " + acc + " -" + amount);
+            System.out.println("ERROR: Insufficient balance in " + acc);
+            throw new InsufficientBalanceException("Insufficient balance");
+        }
+        accs.put(acc, balance - amount);
+        hist.add("[OK] " + acc + "-" + amount);
+        System.out.println("Withdrew " + amount + " from " + acc + ". Remaining: " + (balance - amount));
+    }
+}
